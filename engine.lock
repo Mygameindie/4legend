@@ -1,0 +1,10 @@
+{
+  "canonical": false,
+  "version": "1.1.6-four.1",
+  "hash": "sha256:2ce930606ee71d42144c6a81eec14f646f0552081313c743d39d45f85476b791",
+  "source": {
+    "repo": "Mygameindie/Pet_template_toy4",
+    "ref": "c5dbba8dbaebef9e62c03fc59971ef7cd3abfc0f",
+    "commit": "c5dbba8dbaebef9e62c03fc59971ef7cd3abfc0f"
+  }
+}
