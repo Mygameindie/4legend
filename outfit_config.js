@@ -160,7 +160,7 @@ window.OUTFIT_CONFIG = {
   // here is hidden from his Dress Up panel.)
   // -------------------------------------------------------------------------
   pet2: {
-    bottomUnderwear:   [{ id: "bottomunderwear1_2", label: "Black Briefs" }, { id: "bottomunderwear1", label: "Bow Briefs", hangs: true }, "boxers1_2", "boxers2_2"],
+    bottomUnderwear:   [{ id: "bottomunderwear1_2", label: "Bow Briefs 2" }, { id: "bottomunderwear1", label: "Bow Briefs", hangs: true }, "boxers1_2", "boxers2_2"],
     top:               ["top1_2"],
     bottom:            ["pants1_2"],
     bodysuit:          ["bodysuit1_2"],
@@ -175,7 +175,7 @@ window.OUTFIT_CONFIG = {
 
   // Pets 3 and 4 reuse the artwork of pets 2 and 1, respectively.
   pet3: {
-    bottomUnderwear:   [{ id: "bottomunderwear1_2", label: "Black Briefs" }, { id: "bottomunderwear1", label: "Bow Briefs", hangs: true }, "boxers1_2", "boxers2_2"],
+    bottomUnderwear:   [{ id: "bottomunderwear1_2", label: "Bow Briefs 2" }, { id: "bottomunderwear1", label: "Bow Briefs", hangs: true }, "boxers1_2", "boxers2_2"],
     top:               ["top1_2"],
     bottom:            ["pants1_2"],
     bodysuit:          ["bodysuit1_2"],
