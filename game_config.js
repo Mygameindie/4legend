@@ -27,14 +27,14 @@
 // ===========================================================
 window.GAME_CONFIG = {
   saveKey: "pet_template_toy4_save",
-  posesFromHeads: false,
+  posesFromHeads: true,
   // true = the character you pick comes in front of the other one (z below is
   // only the starting order). false = z is a fixed stacking order.
   focusToFront: true,
   pets: [
     { artSuffix: "",   xFrac: 0.125, drawFilter: "none", z: 2 },
-    { artSuffix: "_2", xFrac: 0.375, drawFilter: "hue-rotate(140deg) saturate(1.2)", z: 1 },
-    { artSuffix: "_3", xFrac: 0.625, drawFilter: "hue-rotate(245deg)", z: 4 },
+    { artSuffix: "_2", xFrac: 0.375, drawFilter: "hue-rotate(140deg) saturate(1.2)", z: 1, noParts: ["back_hair", "chest_L", "chest_R"] },
+    { artSuffix: "_3", xFrac: 0.625, drawFilter: "hue-rotate(245deg)", z: 4, noParts: ["back_hair", "chest_L", "chest_R"] },
     { artSuffix: "_4", xFrac: 0.875, drawFilter: "hue-rotate(65deg)", z: 3 },
   ],
 };

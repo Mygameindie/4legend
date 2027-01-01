@@ -1,4 +1,4 @@
-# Pet_template_toy4
+# 4legend
 
 Four-character edition of [Pet_template_toy2](https://github.com/Mygameindie/Pet_template_toy2/tree/f8c61cd8bdd9d16ce2c700138a276716ca707b71). The original menus, controls, wardrobe, presets, inventory and modes are retained. The four characters share a floor, with starting positions at 12.5%, 37.5%, 62.5% and 87.5% of the screen width. Selecting a character brings it to the front. The save key is separate from the two-character game.
 
@@ -6,7 +6,7 @@ Run `node tests/static-server.mjs` and open [the local game](http://127.0.0.1:41
 
 ## Character art
 
-Pets 3 and 4 start with copies of the first base sprite and independent copies of its wardrobe configuration. Drag mode uses tinted fallback parts until you supply their own art. Replace `images/base_3.png` and `images/base_4.png` for whole-body modes. Add matching files such as `images/parts/head_3.png` and `images/parts/body_3.png` for the ragdolls. Use the same suffix on the rest of each set. Replace the two catalog copies at the end of `outfit_config.js` for custom clothes. The template retains the original optional asset references, including pictures and sounds that the source repository does not ship.
+The four characters use full-canvas PNG parts in `images/parts/` in blue, red, green and gold order. The suffixes are empty, `_2`, `_3` and `_4`. Both drag and whole-body modes use the same parts and expression heads. Red and green omit back hair and separate chest pieces via `noParts` in `game_config.js`.
 
 This repository pins its own four-character adaptation of engine 1.1.6. It is outside the automated cross-repository sync. The upstream guide below describes the original project and its connected repositories.
 
