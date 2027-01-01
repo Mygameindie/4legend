@@ -192,7 +192,7 @@ window.OUTFIT_CONFIG = {
 };
 
 // Separate catalogs and starting outfits, sharing the available template PNGs.
-for (const key of ['pet3', 'pet4']) {
-  OUTFIT_CONFIG[key] = JSON.parse(JSON.stringify(OUTFIT_CONFIG.pet1));
-  OUTFIT_CONFIG.defaults[key] = { ...OUTFIT_CONFIG.defaults.pet1 };
+for (const [key, source] of [['pet3', 'pet2'], ['pet4', 'pet1']]) {
+  OUTFIT_CONFIG[key] = JSON.parse(JSON.stringify(OUTFIT_CONFIG[source]));
+  OUTFIT_CONFIG.defaults[key] = { ...OUTFIT_CONFIG.defaults[source] };
 }

@@ -96,5 +96,10 @@ window.OUTFIT_PRESETS = [
 ];
 
 
+// Pet 3 uses the same boy presets as pet 2 unless given a custom look.
+for (const preset of window.OUTFIT_PRESETS) {
+  if (preset.pet2 && !preset.pet3) preset.pet3 = JSON.parse(JSON.stringify(preset.pet2));
+}
+
 // The apply logic + Outfits button UI live in the shared engine:
 // engine/outfit_presets_ui.js (loaded by index.html after this file).
