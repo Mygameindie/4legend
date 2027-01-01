@@ -65,6 +65,13 @@ const DRESS1_SKIRT = {
 //  bra straps), <name>_under.png (under it), <name>_arm_L/_arm_R.png (sleeves).
 // ===========================================================
 
+// Keep both cups and straps on the chest mesh instead of cutting the
+// outer edges into the arms. Give each wardrobe independent item objects.
+function braItems() {
+  return ["topunderwear1", "topunderwear2", "topunderwear3", "topunderwear4", "topunderwear5"]
+    .map(id => ({ id, whole: true }));
+}
+
 window.OUTFIT_CONFIG = {
 
   // -------------------------------------------------------------------------
@@ -136,7 +143,7 @@ window.OUTFIT_CONFIG = {
   ],
 
   pet1: {
-    topUnderwear:      ["topunderwear1", "topunderwear2", "topunderwear3", "topunderwear4", "topunderwear5"],
+    topUnderwear:      braItems(),
     bottomUnderwear:   [{ id: "bottomunderwear1", hangs: true }, "bottomunderwear2", "bottomunderwear3", "bottomunderwear4"],
     onepieceUnderwear: ["onepieceunderwear1"],
     top:               [{ id: "top1", stiff: true }],
@@ -188,7 +195,7 @@ window.OUTFIT_CONFIG = {
     hat:               ["hat1_2"],
   },
   pet4: {
-    topUnderwear:      ["topunderwear1", "topunderwear2", "topunderwear3", "topunderwear4", "topunderwear5"],
+    topUnderwear:      braItems(),
     bottomUnderwear:   [{ id: "bottomunderwear1", hangs: true }, "bottomunderwear2", "bottomunderwear3", "bottomunderwear4"],
     onepieceUnderwear: ["onepieceunderwear1"],
     top:               [{ id: "top1", stiff: true }],
