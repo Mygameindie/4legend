@@ -5,8 +5,8 @@
 //  HOW TO ADD A NEW CLOTHING ITEM (3 steps):
 //    1. Save the artwork as   images/<name>.png   (transparent PNG, same
 //       canvas size as the pet base so it lines up).
-//    2. Add "<name>" to the matching list below — under pet1 (character 1)
-//       and/or pet2 (character 2). Example: add a 2nd top -> "top2".
+//    2. Add "<name>" under each pet that can wear it (pet1 through pet4).
+//       Pets 1 and 4 are girls. Pets 2 and 3 are boys.
 //    3. Refresh. Done. It shows up in the Dress Up panel automatically.
 //
 //  LABELS are made automatically from the name:  "top2" -> "Top 2".
@@ -173,6 +173,37 @@ window.OUTFIT_CONFIG = {
     hat:               ["hat1_2"],
   },
 
+  // Pets 3 and 4 reuse the artwork of pets 2 and 1, respectively.
+  pet3: {
+    bottomUnderwear:   ["bottomunderwear1_2", "boxers1_2"],
+    top:               ["top1_2"],
+    bottom:            ["pants1_2"],
+    bodysuit:          ["bodysuit1_2"],
+    socks:             ["socks1_2"],
+    shoes:             ["shoes1_2"],
+    glove:             ["glove1_2"],
+    bunnysuitbow:      ["bunnysuitbow1_2"],
+    glasses:           ["glasses1_2"],
+    ears:              ["ears1_2"],
+    hat:               ["hat1_2"],
+  },
+  pet4: {
+    topUnderwear:      ["topunderwear1", "topunderwear2", "topunderwear3", "topunderwear4"],
+    bottomUnderwear:   [{ id: "bottomunderwear1", hangs: true }, "bottomunderwear2", "bottomunderwear3", "bottomunderwear4"],
+    onepieceUnderwear: ["onepieceunderwear1"],
+    top:               [{ id: "top1", stiff: true }],
+    bottom:            ["pants1", { id: "skirt1", blows: true }],
+    dress:             [{ id: "dress1", back: true }],
+    bodysuit:          ["bodysuit1"],
+    socks:             ["socks1"],
+    shoes:             ["shoes1"],
+    glove:             ["glove1"],
+    bunnysuitbow:      ["bunnysuitbow1"],
+    glasses:           ["glasses1"],
+    ears:              ["ears1"],
+    hat:               ["hat1"],
+  },
+
   defaults: {
     pet1: {
       top: "top1",
@@ -188,11 +219,19 @@ window.OUTFIT_CONFIG = {
       shoes: "shoes1_2",
       hat: "hat1_2",
     },
+    pet3: {
+      bottomUnderwear: "boxers1_2",
+      glove: "glove1_2",
+      shoes: "shoes1_2",
+      hat: "hat1_2",
+    },
+    pet4: {
+      top: "top1",
+      topUnderwear: "topunderwear1",
+      bottomUnderwear: "bottomunderwear1",
+      bottom: "skirt1",
+      socks: "socks1",
+      shoes: "shoes1",
+    },
   },
 };
-
-// Separate catalogs and starting outfits, sharing the available template PNGs.
-for (const [key, source] of [['pet3', 'pet2'], ['pet4', 'pet1']]) {
-  OUTFIT_CONFIG[key] = JSON.parse(JSON.stringify(OUTFIT_CONFIG[source]));
-  OUTFIT_CONFIG.defaults[key] = { ...OUTFIT_CONFIG.defaults[source] };
-}
