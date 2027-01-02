@@ -1,10 +1,10 @@
 {
   "canonical": false,
-  "version": "1.1.6-four.2",
-  "hash": "sha256:de44d54bf21ba0fb1ecae02bc8eb0764c897bc0cbd8a1cff3eb20287ace0d3f1",
+  "version": "1.1.6-four.3",
+  "hash": "sha256:4c7a5b751ef63d8bcdd7df7a3865545dcba2439fb343a45d65477282dcec2661",
   "source": {
     "repo": "Mygameindie/4legend",
-    "ref": "a61abe15ce23ecb7a342edea51508b2f6a697263",
-    "commit": "a61abe15ce23ecb7a342edea51508b2f6a697263"
+    "ref": "45c47278a8816b47379901c507b3a0cfe53c518d",
+    "commit": "45c47278a8816b47379901c507b3a0cfe53c518d"
   }
 }

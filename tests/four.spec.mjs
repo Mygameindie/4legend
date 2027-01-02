@@ -62,3 +62,32 @@ test('mobile wardrobe fits all four selectors and toolbars clear the meters', as
     expect(toolbar.y+toolbar.height).toBeLessThanOrEqual(stats.y);
   }
 });
+
+test('front clothing covers the head and neck without covering transparent gaps', async ({page})=>{
+  await page.goto('/index.html');
+  const pixels = await page.evaluate(()=>{
+    const patch = (color,x,y,w,h)=>{
+      const c=document.createElement('canvas');
+      c.width=851; c.height=1134;
+      const ctx=c.getContext('2d');
+      ctx.fillStyle=color;
+      ctx.fillRect(x,y,w,h);
+      return c;
+    };
+    // Deliberately overlap the neck, torso and head so a wrong pass is visible.
+    const doll=new window.PetRagdoll.Ragdoll();
+    doll.layout(1);
+    doll.box.x=0;
+    doll.box.y=window.RAGDOLL_CONFIG.SOLE_Y-1134;
+    doll.snapToPose();
+    const body=patch('blue',350,600,150,250);
+    const head=patch('red',350,420,150,220);
+    const cloth=patch('lime',400,500,50,300);
+    const target=patch('white',0,0,851,1134).getContext('2d');
+    doll.buildArt({body,head},cloth,1);
+    doll.draw(target,0,0,1);
+    const pixel=(x,y)=>Array.from(target.getImageData(x,y,1,1).data);
+    return [pixel(425,550),pixel(425,622),pixel(425,720),pixel(380,550)];
+  });
+  expect(pixels).toEqual([[0,255,0,255],[0,255,0,255],[0,255,0,255],[255,0,0,255]]);
+});
