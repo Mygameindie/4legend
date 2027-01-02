@@ -69,6 +69,17 @@ function braItems() {
     .map(id => ({ id, whole: true }));
 }
 
+// The wide dress already spans most of its canvas. Give it more vertical
+// movement and let the narrower hem spread farther sideways.
+const wideDressWind = {
+  style: "lift", region: BLUE_SKIRT,
+  tune: { lift: 0.33, flare: 0.32, speed: 1.2, wave: 0.105, tilt: 0.08, curve: 0.035 },
+};
+const narrowDressWind = {
+  style: "lift", region: LIGHT_BLUE_SKIRT,
+  tune: { lift: 0.36, flare: 0.62, speed: 1.15, wave: 0.12, tilt: 0.10, curve: 0.045 },
+};
+
 window.OUTFIT_CONFIG = {
 
   // -------------------------------------------------------------------------
@@ -110,11 +121,11 @@ window.OUTFIT_CONFIG = {
   // boxes never move (backKeep does the same for the back piece).
   windStyle: {
     default: "flow",
-    skirt1: "lift",
-    dress1: { style: "flow", region: BLUE_SKIRT },
-    dress2: { style: "flow", region: BLUE_SKIRT },
-    dress1_1: { style: "flow", region: LIGHT_BLUE_SKIRT },
-    dress2_4: { style: "flow", region: LIGHT_BLUE_SKIRT },
+    skirt1: { style: "lift", tune: { lift: 0.30, flare: 0.68, speed: 1.2, wave: 0.12, tilt: 0.09, curve: 0.04 } },
+    dress1: wideDressWind,
+    dress2: wideDressWind,
+    dress1_1: narrowDressWind,
+    dress2_4: narrowDressWind,
   },
 
   // -------------------------------------------------------------------------
