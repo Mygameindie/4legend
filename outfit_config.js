@@ -218,34 +218,11 @@ window.OUTFIT_CONFIG = {
     hat:               [{ id: "hat1", prefix: "hat1_4" }, { id: "hat2", prefix: "hat2_4" }],
   },
 
+  // The Casual preset restores these same starting looks.
   defaults: {
-    pet1: {
-      top: "top1",
-      topUnderwear: "topunderwear1",
-      bottomUnderwear: "bottomunderwear1",
-      bottom: "skirt1",
-      socks: "socks1",
-      shoes: "shoes1",
-    },
-    pet2: {
-      bottomUnderwear: "boxers1_2",
-      glove: "glove1_2",
-      shoes: "shoes1_2",
-      hat: "hat1_2",
-    },
-    pet3: {
-      bottomUnderwear: "boxers1_2",
-      glove: "glove1_2",
-      shoes: "shoes1_2",
-      hat: "hat1_2",
-    },
-    pet4: {
-      top: "top1",
-      topUnderwear: "topunderwear1",
-      bottomUnderwear: "bottomunderwear1",
-      bottom: "skirt1",
-      socks: "socks1",
-      shoes: "shoes1",
-    },
+    pet1: { dress: "dress1_1", hat: "hat1", bottomUnderwear: "bottomunderwear1" },
+    pet2: { bodysuit: "bodysuit1_2", bottomUnderwear: "boxers1_2" },
+    pet3: { top: "top1_3", bottom: "pants2_3", scarf: "scarf1_3", bottomUnderwear: "boxers1_2" },
+    pet4: { dress: "dress1", hat: "hat1", glove: "glove1", bottomUnderwear: "bottomunderwear1" },
   },
 };

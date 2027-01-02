@@ -43,8 +43,10 @@ window.OUTFIT_PRESETS = [
   {
     name: "Casual",
     emoji: "👕",
-    clothes: { top: "top1", bottom: "pants1", shoes: "shoes1" },
-    colors:  { bottom: "Blue" },
+    pet1: { clothes: { ...window.OUTFIT_CONFIG.defaults.pet1 } },
+    pet2: { clothes: { ...window.OUTFIT_CONFIG.defaults.pet2 } },
+    pet3: { clothes: { ...window.OUTFIT_CONFIG.defaults.pet3 } },
+    pet4: { clothes: { ...window.OUTFIT_CONFIG.defaults.pet4 } },
   },
   {
     name: "Skirt Day",
