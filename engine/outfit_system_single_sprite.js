@@ -1337,7 +1337,7 @@
     const y = it.sleeveCutY ?? (typeof it.blows === "number" ? it.blows : 866);
     return Number.isFinite(y) ? Math.max(606, Math.min(1134, y)) : 866;
   }
-  function drawLayers(ctx, x, y, w, h, petIndex, behind, only, layer) {
+  function drawLayers(ctx, x, y, w, h, petIndex, behind, only, layer, omitGloves) {
     if (window._modeName === "shower") return false;
     const p = typeof petIndex === "number" ? petIndex : activePet();
     const catalog = window.dressUpCatalog[p] || window.dressUpCatalog[0] || {};
@@ -1347,6 +1347,7 @@
       if (id === 0 || id === "0") return;
       const it = catalog[k] && catalog[k].items && catalog[k].items[id];
       if (!it || !it.img || it.img._failed) return;
+      if (omitGloves && k === "glove") return;
       const catBehind = !!catalog[k].behind;
       if (only && !only(it)) return;
       const extra = name => {
@@ -1418,7 +1419,7 @@
   }
 
   window.drawOutfitOverlay = function (ctx, state, x, y, w, h, petIndex, only, layer) {
-    return drawLayers(ctx, x, y, w, h, petIndex, false, only, layer);
+    return drawLayers(ctx, x, y, w, h, petIndex, false, only, layer, state === "holdSkirt");
   };
 
   // Call this BEFORE drawing the pet's body so back pieces sit behind it.
