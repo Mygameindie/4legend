@@ -291,6 +291,7 @@
     const cloth = sized(), hang = sized(), over = sized(), under = sized(), blow = sized(),
       stiff = sized(), armL = sized(), armR = sized(), legL = sized(), legR = sized(), legTop = sized(), back = sized(), overTop = sized(), collar = sized(), meshUpper = sized();
     let blowFrom = Infinity;
+    pet.scarfLayer = null;
     const D = window.drawOutfitOverlay;
     if (typeof D === 'function') {
       // whole: true (outfit_config.js): carried by the body in one piece, drawn
@@ -337,7 +338,15 @@
       // A whole garment (a bra) is drawn first on the body's over layer, so a dress
       // or stiff top worn over it still covers it.
       const ownsTop = it => !it.whole && (it.stiff || it.suit || coversChest(it));
-      D(over.getContext('2d'), 'stand', 0, 0, W, H, i, it => it.whole);
+      D(over.getContext('2d'), 'stand', 0, 0, W, H, i, it => it.whole && it.category !== 'scarf');
+      // The head sprite includes the neck. Cache the scarf separately so it
+      // can cover the neck and shoulder outlines after the skeleton is drawn.
+      if (window.selectedClothes[i]?.scarf) {
+        const scarf = sized();
+        if (D(scarf.getContext('2d'), 'stand', 0, 0, W, H, i, it => it.category === 'scarf')) {
+          pet.scarfLayer = scarf;
+        }
+      }
       D(over.getContext('2d'), 'stand', 0, 0, W, H, i, it => !ownsTop(it), 'over');
       D(overTop.getContext('2d'), 'stand', 0, 0, W, H, i, ownsTop, 'over');
       const sx = stiff.getContext('2d');
@@ -876,6 +885,13 @@
         // tinted()); a live ctx.filter here cost most of each frame.
         ctx.save();
         pet.body.draw(ctx, 0, 0, hdDpr(), pet.tintArt ? pet.drawFilter : null);
+        if (pet.scarfLayer) {
+          const { N } = RCFG.particles;
+          const { p, k } = pet.body;
+          ctx.translate(p.N.x, p.N.y);
+          ctx.rotate(pet.body.frameAngle('torso'));
+          ctx.drawImage(pet.scarfLayer, -N.x * k, -N.y * k, RCFG.SRC_W * k, RCFG.SRC_H * k);
+        }
         ctx.restore();
         return;
       }
