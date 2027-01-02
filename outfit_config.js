@@ -42,6 +42,7 @@
 
 // The same blue dress uses different wardrobe numbers on pets 1 and 4.
 const BLUE_SKIRT = { left: 65/851, right: 786/851, top: 773/1134, bottom: 1119/1134 };
+const LIGHT_BLUE_SKIRT = { left: 287/851, right: 564/851, top: 858/1134, bottom: 1113/1134 };
 
 //  RAGDOLL (ported from Computer-pet): each pixel of a garment moves with the
 //  body part under it (see clothing_template/README.md). Three flags change
@@ -112,6 +113,8 @@ window.OUTFIT_CONFIG = {
     skirt1: "lift",
     dress1: { style: "flow", region: BLUE_SKIRT },
     dress2: { style: "flow", region: BLUE_SKIRT },
+    dress1_1: { style: "flow", region: LIGHT_BLUE_SKIRT },
+    dress2_4: { style: "flow", region: LIGHT_BLUE_SKIRT },
   },
 
   // -------------------------------------------------------------------------
@@ -143,7 +146,10 @@ window.OUTFIT_CONFIG = {
     onepieceUnderwear: ["onepieceunderwear1"],
     top:               [{ id: "top1", stiff: true }],
     bottom:            ["pants1", { id: "skirt1", blows: true }],
-    dress:             [{ id: "dress2", prefix: "dress4_1", blows: 773 }],
+    dress:             [
+      { id: "dress1_1", label: "Dress 1", prefix: "dress1", blows: 858 },
+      { id: "dress2", prefix: "dress4_1", blows: 773 },
+    ],
     bodysuit:          ["bodysuit1"],
     socks:             ["socks1"],
     shoes:             ["shoes1"],
@@ -195,7 +201,10 @@ window.OUTFIT_CONFIG = {
     onepieceUnderwear: ["onepieceunderwear1"],
     top:               [{ id: "top1", stiff: true }],
     bottom:            ["pants1", { id: "skirt1", blows: true }],
-    dress:             [{ id: "dress1", prefix: "dress4_1", blows: 773 }],
+    dress:             [
+      { id: "dress1", prefix: "dress4_1", blows: 773 },
+      { id: "dress2_4", label: "Dress 2", prefix: "dress1", blows: 858 },
+    ],
     bodysuit:          ["bodysuit1"],
     socks:             ["socks1"],
     shoes:             ["shoes1"],
