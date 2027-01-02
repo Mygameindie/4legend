@@ -186,7 +186,7 @@ window.OUTFIT_CONFIG = {
   // Pets 3 and 4 reuse the artwork of pets 2 and 1, respectively.
   pet3: {
     bottomUnderwear:   [{ id: "bottomunderwear1_2", label: "Bottom Underwear 1" }, { id: "bottomunderwear1", label: "Bow Briefs", hangs: true }, "boxers1_2", "boxers2_2"],
-    top:               ["top1_2", { id: "top1_3", prefix: "top1_3", whole: true }],
+    top:               ["top1_3", { id: "top1_3", prefix: "top1_3", whole: true }],
     bottom:            ["pants1_2", { id: "pants2_3", prefix: "pants1_3" }],
     scarf:             [{ id: "scarf1_3", whole: true }],
     bodysuit:          ["bodysuit1_2"],
