@@ -133,6 +133,7 @@ window.OUTFIT_CONFIG = {
     { key: "bodysuit",          label: "Bodysuit",                  z: 128, suit: true },
     { key: "socks",             label: "Socks",                     z: 85  },
     { key: "shoes",             label: "Shoes",                     z: 90  },
+    { key: "scarf",             label: "Scarf",                     z: 135 },
     { key: "glove",             label: "Glove",                     z: 140 },
     { key: "bunnysuitbow",      label: "Bunnysuit Bow",             z: 150 },
     { key: "glasses",           label: "Glasses",                   z: 160 },
@@ -169,8 +170,9 @@ window.OUTFIT_CONFIG = {
   // -------------------------------------------------------------------------
   pet2: {
     bottomUnderwear:   [{ id: "bottomunderwear1_2", label: "Bottom Underwear 1" }, { id: "bottomunderwear1", label: "Bow Briefs", hangs: true }, "boxers1_2", "boxers2_2"],
-    top:               ["top1_2"],
-    bottom:            ["pants1_2"],
+    top:               [{ id: "top1_2", prefix: "top1_3", whole: true }],
+    bottom:            [{ id: "pants1_2", prefix: "pants1_3" }],
+    scarf:             [{ id: "scarf1_3", whole: true }],
     bodysuit:          ["bodysuit1_2"],
     socks:             ["socks1_2"],
     shoes:             ["shoes1_2"],
@@ -184,8 +186,9 @@ window.OUTFIT_CONFIG = {
   // Pets 3 and 4 reuse the artwork of pets 2 and 1, respectively.
   pet3: {
     bottomUnderwear:   [{ id: "bottomunderwear1_2", label: "Bottom Underwear 1" }, { id: "bottomunderwear1", label: "Bow Briefs", hangs: true }, "boxers1_2", "boxers2_2"],
-    top:               ["top1_2"],
-    bottom:            ["pants1_2"],
+    top:               ["top1_2", { id: "top2_3", prefix: "top1_3", whole: true }],
+    bottom:            ["pants1_2", { id: "pants2_3", prefix: "pants1_3" }],
+    scarf:             [{ id: "scarf1_3", whole: true }],
     bodysuit:          ["bodysuit1_2"],
     socks:             ["socks1_2"],
     shoes:             ["shoes1_2"],
