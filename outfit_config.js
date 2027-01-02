@@ -119,6 +119,8 @@ window.OUTFIT_CONFIG = {
   // pressed flat against the skirt and still gets pulled along, add
   // keep: [ { left, right, top, bottom } ] (same fractions) around it - keep
   // boxes never move (backKeep does the same for the back piece).
+  // Centre hem at full blower strength when briefs are visible underneath.
+  windHemLimit: 842 / 1134,
   windStyle: {
     default: "flow",
     skirt1: { style: "lift", tune: { lift: 0.30, flare: 0.68, speed: 1.2, wave: 0.12, tilt: 0.09, curve: 0.04 } },
