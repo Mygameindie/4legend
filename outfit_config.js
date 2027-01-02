@@ -157,7 +157,7 @@ window.OUTFIT_CONFIG = {
     bunnysuitbow:      ["bunnysuitbow1"],
     glasses:           ["glasses1"],
     ears:              ["ears1"],
-    hat:               ["hat1"],
+    hat:               ["hat1", "hat2"],
   },
 
   // -------------------------------------------------------------------------
@@ -212,7 +212,7 @@ window.OUTFIT_CONFIG = {
     bunnysuitbow:      ["bunnysuitbow1"],
     glasses:           ["glasses1"],
     ears:              ["ears1"],
-    hat:               ["hat1"],
+    hat:               [{ id: "hat1", prefix: "hat1_4" }, { id: "hat2", prefix: "hat2_4" }],
   },
 
   defaults: {
