@@ -73,7 +73,7 @@ function braItems() {
 // movement and let the narrower hem spread farther sideways.
 const wideDressWind = {
   style: "lift", region: BLUE_SKIRT,
-  tune: { lift: 0.33, flare: 0.32, speed: 1.2, wave: 0.105, tilt: 0.08, curve: 0.035 },
+  tune: { lift: 0.11, flare: 0.32, speed: 1.2, wave: 0.105, tilt: 0.08, curve: 0.035 },
 };
 const narrowDressWind = {
   style: "lift", region: LIGHT_BLUE_SKIRT,
