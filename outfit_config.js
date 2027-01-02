@@ -208,7 +208,7 @@ window.OUTFIT_CONFIG = {
     bodysuit:          ["bodysuit1"],
     socks:             ["socks1"],
     shoes:             ["shoes1"],
-    glove:             ["glove1"],
+    glove:             [{ id: "glove1", prefix: "gloves1_4" }],
     bunnysuitbow:      ["bunnysuitbow1"],
     glasses:           ["glasses1"],
     ears:              ["ears1"],
