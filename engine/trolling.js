@@ -491,6 +491,71 @@
     return Object.values(sc).some(v => /skirt/i.test(String(v)));
   }
 
+  // The standing image already contains two straight arms. Rebuild the torso
+  // from parts while holding the skirt, keeping the current live expression.
+  const holdArt = [];
+  function holdParts(i) {
+    if (!holdArt[i]) {
+      const cfg = PET_CFG[i];
+      const names = ["back_hair", "leg_L", "leg_R", "body", "chest_L", "chest_R", "arm_L", "arm_R"];
+      holdArt[i] = names.filter(n => !cfg.noParts?.includes(n)).map(n =>
+        createImg(`images/parts/${n}${cfg.artSuffix || ""}.png`));
+    }
+    const parts = holdArt[i];
+    return parts.every(im => im.complete && im.naturalWidth && !im._failed) ? parts : null;
+  }
+
+  function shouldHold(i) {
+    const sc = window.selectedClothes?.[i];
+    const worn = id => id && id !== "0";
+    if (!sc || worn(sc.bottomUnderwear) || worn(sc.onepieceUnderwear)) return false;
+    const key = worn(sc.dress) ? "dress" : "bottom";
+    if (key === "bottom" && !/skirt/i.test(sc.bottom)) return false;
+    const img = window.dressUpCatalog?.[i]?.[key]?.items?.[sc[key]]?.img;
+    return !!(img?.complete && img.naturalWidth && !img._failed);
+  }
+
+  function drawHold(i, pet, face, y, parts) {
+    const t = pet.hold * pet.hold * (3 - 2 * pet.hold);
+    ctx.save();
+    ctx.translate(pet.x, y);
+    ctx.scale(pet.w / 851, pet.h / 1134);
+    for (const part of parts.slice(0, -2)) ctx.drawImage(part, 0, 0);
+    // The chin extends below the first row of shoulder pixels.
+    ctx.drawImage(face, 0, 0, 851, 600, 0, 0, 851, 600);
+    ctx.drawImage(face, 396, 600, 59, 32, 396, 600, 59, 32);
+    window.drawOutfitOverlay(ctx, "holdSkirt", 0, 0, 851, 1134, i);
+
+    // Rotate each upper arm around the shoulder, then bend at the elbow.
+    // Clip gloves with the same joint so their tint and motion stay aligned.
+    for (const side of [1, -1]) {
+      const left = side === 1;
+      const shoulder = left ? 370 : 481;
+      const elbow = left ? 248 : 603;
+      ctx.save();
+      ctx.translate(shoulder, 630);
+      ctx.rotate(-side * 0.62 * t);
+      ctx.translate(elbow - shoulder, 80);
+      for (const forearm of [false, true]) {
+        ctx.save();
+        if (forearm) ctx.rotate(-side * t);
+        // Both halves meet on the bisector of the bend, even mid-motion.
+        const cut = side * (-0.58 + (forearm ? 0.5 : -0.5) * t);
+        ctx.rotate(cut);
+        ctx.beginPath();
+        ctx.rect(left !== forearm ? -1 : -301, -120, 302, 240);
+        ctx.clip();
+        ctx.rotate(-cut);
+        ctx.translate(-elbow, -710);
+        ctx.drawImage(parts.at(left ? -2 : -1), 0, 0);
+        window.drawOutfitOverlay(ctx, "stand", 0, 0, 851, 1134, i, it => it.category === "glove");
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
   // Under-skirt zone: roughly below the waist, down to just past the feet.
   function inBlowZone(pt, pet) {
     return pt.x >= pet.x + pet.w * 0.12 &&
@@ -510,7 +575,10 @@
     setTimeout(() => g.remove(), 650);
   }
 
+  let lastWindFrame = 0;
   function updateWind(now) {
+    const dt = Math.max(0, Math.min(50, now - lastWindFrame));
+    lastWindFrame = now;
     const blowing = activeTool === "blower" && !!lastCanvasPoint;
     blowerCursor.classList.toggle("blowing", blowing);
     if (blowing && now - lastGustAt > 130) {
@@ -521,7 +589,11 @@
       pet.wind = (blowing && inBlowZone(lastCanvasPoint, pet) && wearsSkirtLike(i)) ? 1 : 0;
       // side: where the blower is under the skirt (-1 left .. 1 right) - that side lifts first.
       const side = pet.wind ? (lastCanvasPoint.x - (pet.x + pet.w / 2)) / (pet.w * 0.38) : 0;
-      if (window.ClothWind) window.ClothWind.set(i, pet.wind, side);
+      const holding = pet.wind && shouldHold(i);
+      if (holding && holdParts(i)) pet.hold = Math.min(1, (pet.hold || 0) + dt / 240);
+      else if (pet.hold) pet.hold = shouldHold(i) ? Math.max(0, pet.hold - dt / 320) : 0;
+      // Keep a small ripple while the hands restrain the skirt.
+      if (window.ClothWind) window.ClothWind.set(i, holding ? 0.3 : pet.wind, side);
       // Wind under the skirt: head_shy_1 while it blows (PetFace.shyImg), Shy +20 per gust tick, plus a troll stat hit.
       if (pet.wind && now > (pet.nextWindTrollAt || 0)) {
         pet.nextWindTrollAt = now + 1500;
@@ -563,6 +635,11 @@
     }
   }
 
+  function releaseBlower() {
+    if (activeTool === "blower") lastCanvasPoint = null;
+  }
+  const releaseEvents = ["mouseleave", "touchend", "touchcancel"];
+  releaseEvents.forEach(type => canvas.addEventListener(type, releaseBlower));
   canvas.addEventListener("mousemove", onPointerMove);
   canvas.addEventListener("touchmove", onPointerMove, { passive: true });
   canvas.addEventListener("mousedown", onCanvasDown);
@@ -599,10 +676,12 @@
         ctx.save();
         ctx.filter = useTintFallback ? (pet.drawFilter || "none") : "none";
         if (typeof window.drawOutfitBehind === 'function') window.drawOutfitBehind(ctx, "stand", pet.x, pet.y + recoil, pet.w, pet.h, i);
-        ctx.drawImage((window.PetFace && window.PetFace.shyImg ? window.PetFace.shyImg(img, i) : img), pet.x, pet.y + recoil, pet.w, pet.h);
-
-        if (window.drawOutfitOverlay) {
-          window.drawOutfitOverlay(ctx, "stand", pet.x, pet.y + recoil, pet.w, pet.h, i);
+        const face = window.PetFace?.shyImg ? window.PetFace.shyImg(img, i) : img;
+        const parts = pet.hold && !useTintFallback && window.drawOutfitOverlay && holdParts(i);
+        if (parts) drawHold(i, pet, face, pet.y + recoil, parts);
+        else {
+          ctx.drawImage(face, pet.x, pet.y + recoil, pet.w, pet.h);
+          window.drawOutfitOverlay?.(ctx, "stand", pet.x, pet.y + recoil, pet.w, pet.h, i);
         }
         ctx.restore();
       }
@@ -626,6 +705,7 @@
     if (window.ClothWind) window.ClothWind.reset();
     style?.remove();
     window.removeEventListener("resize", resizeCanvas);
+    releaseEvents.forEach(type => canvas.removeEventListener(type, releaseBlower));
     canvas.removeEventListener("mousemove", onPointerMove);
     canvas.removeEventListener("touchmove", onPointerMove);
     canvas.removeEventListener("mousedown", onCanvasDown);
