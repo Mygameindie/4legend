@@ -133,7 +133,7 @@ window.OUTFIT_CONFIG = {
     { key: "bodysuit",          label: "Bodysuit",                  z: 128, suit: true },
     { key: "socks",             label: "Socks",                     z: 85  },
     { key: "shoes",             label: "Shoes",                     z: 90  },
-    { key: "scarf",             label: "Scarf",                     z: 135 },
+    { key: "scarf",             label: "Scarf",                     z: 200 },
     { key: "glove",             label: "Glove",                     z: 140 },
     { key: "bunnysuitbow",      label: "Bunnysuit Bow",             z: 150 },
     { key: "glasses",           label: "Glasses",                   z: 160 },

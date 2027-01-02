@@ -1,10 +1,10 @@
 {
   "canonical": false,
-  "version": "1.1.6-four.1",
-  "hash": "sha256:2ce930606ee71d42144c6a81eec14f646f0552081313c743d39d45f85476b791",
+  "version": "1.1.6-four.2",
+  "hash": "sha256:de44d54bf21ba0fb1ecae02bc8eb0764c897bc0cbd8a1cff3eb20287ace0d3f1",
   "source": {
-    "repo": "Mygameindie/Pet_template_toy4",
-    "ref": "c5dbba8dbaebef9e62c03fc59971ef7cd3abfc0f",
-    "commit": "c5dbba8dbaebef9e62c03fc59971ef7cd3abfc0f"
+    "repo": "Mygameindie/4legend",
+    "ref": "a61abe15ce23ecb7a342edea51508b2f6a697263",
+    "commit": "a61abe15ce23ecb7a342edea51508b2f6a697263"
   }
 }
