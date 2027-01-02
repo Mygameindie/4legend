@@ -62,6 +62,10 @@ window.OUTFIT_PRESETS = [
     emoji: "🎀",
     clothes: { dress: "dress1", shoes: "shoes1", hat: "hat1" },
     colors:  { dress: "Red", hat: "Yellow" },
+    pet1: {
+      clothes: { dress: "dress2", shoes: "shoes1", hat: "hat1" },
+      colors:  { dress: "Red", hat: "Yellow" },
+    },
     // Boy version: no dress — a red top + pants instead.
     pet2: {
       clothes: { top: "top1", bottom: "pants1", shoes: "shoes1", hat: "hat1" },

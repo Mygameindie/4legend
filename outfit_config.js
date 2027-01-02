@@ -40,12 +40,8 @@
 //  fail to load mid-game — it's the smoothest, simplest setup.
 // ===========================================================
 
-// The moving skirt piece of dress1, as fractions (0..1) of the picture.
-const DRESS1_SKIRT = {
-  left: 0.41, right: 0.59, top: 0.605, bottom: 0.80,
-  // the lower underskirt outline: it fades away while the skirt is blown up
-  hide: { left: 0.37, right: 0.63, top: 0.83, bottom: 0.91 },
-};
+// The same blue dress uses different wardrobe numbers on pets 1 and 4.
+const BLUE_SKIRT = { left: 65/851, right: 786/851, top: 773/1134, bottom: 1119/1134 };
 
 //  RAGDOLL (ported from Computer-pet): each pixel of a garment moves with the
 //  body part under it (see clothing_template/README.md). Three flags change
@@ -114,9 +110,8 @@ window.OUTFIT_CONFIG = {
   windStyle: {
     default: "flow",
     skirt1: "lift",
-    // The gold skirt of dress1. Its back picture has the same skirt in the same
-    // place, so the back piece uses the same box and lifts together with it.
-    dress1: { style: "lift", region: DRESS1_SKIRT, backRegion: DRESS1_SKIRT },
+    dress1: { style: "flow", region: BLUE_SKIRT },
+    dress2: { style: "flow", region: BLUE_SKIRT },
   },
 
   // -------------------------------------------------------------------------
@@ -148,7 +143,7 @@ window.OUTFIT_CONFIG = {
     onepieceUnderwear: ["onepieceunderwear1"],
     top:               [{ id: "top1", stiff: true }],
     bottom:            ["pants1", { id: "skirt1", blows: true }],
-    dress:             [{ id: "dress1", back: true }],
+    dress:             [{ id: "dress2", prefix: "dress4_1", blows: 773 }],
     bodysuit:          ["bodysuit1"],
     socks:             ["socks1"],
     shoes:             ["shoes1"],
@@ -200,7 +195,7 @@ window.OUTFIT_CONFIG = {
     onepieceUnderwear: ["onepieceunderwear1"],
     top:               [{ id: "top1", stiff: true }],
     bottom:            ["pants1", { id: "skirt1", blows: true }],
-    dress:             [{ id: "dress1", back: true }],
+    dress:             [{ id: "dress1", prefix: "dress4_1", blows: 773 }],
     bodysuit:          ["bodysuit1"],
     socks:             ["socks1"],
     shoes:             ["shoes1"],
