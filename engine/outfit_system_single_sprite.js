@@ -1407,7 +1407,7 @@
           }
         } else if (drawCloth(ctx, p, k, id, it.img, x, y, w, h, false, null, briefsDrawn)) {
           drew = true;
-          if (full && k === "bottomUnderwear") briefsDrawn = false;
+          if (full && k === "bottomUnderwear") briefsDrawn = true;
         }
       }
       if (full) {
