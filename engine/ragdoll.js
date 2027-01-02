@@ -893,7 +893,7 @@
           // ...and put on top of the limb that carries them.
           putCarry();
         }
-        let box = bboxOf(art.x);
+        const box = bboxOf(art.x);
 
         // The clothes that belong to this part.
         let worn = null;
@@ -970,22 +970,29 @@
             w.x.clearRect(0, 0, CW, CH);
           }
           const wb = bboxOf(w.x);
-          if (wb) { worn = w.c; box = box ? { x0: Math.min(box.x0, wb.x0), y0: Math.min(box.y0, wb.y0), x1: Math.max(box.x1, wb.x1), y1: Math.max(box.y1, wb.y1) } : wb; }
+          if (wb) worn = { source: w.c, box: wb };
         }
-        if (!box) continue;
+        if (!box && !worn) continue;
 
-        const c = mk(box.x1 - box.x0, box.y1 - box.y0);
-        const cx = c.getContext('2d');
-        cx.drawImage(art.c, -box.x0, -box.y0);
-        if (worn) cx.drawImage(worn, -box.x0, -box.y0);
-
+        // Keep the joint even when a suit replaces the leg art entirely.
+        // Skin and clothing share a transform, but use separate tight crops.
         const pv = CFG.particles[part.pivot];
         const ch = CFG.particles[part.child] || CFG.soft[part.child];
-        out.push({
-          id: part.id, pivot: part.pivot, child: part.child, offset: part.offset, canvas: c,
-          ox: pv.x * cs - box.x0, oy: pv.y * cs - box.y0,       // pivot inside the part's canvas
+        const joint = {
+          pivot: part.pivot, child: part.child, offset: part.offset,
           restAngle: Math.atan2(ch.y - pv.y, ch.x - pv.x),
-        });
+        };
+        const crop = (id, source, bounds) => {
+          const canvas = mk(bounds.x1 - bounds.x0, bounds.y1 - bounds.y0);
+          canvas.getContext('2d').drawImage(source, -bounds.x0, -bounds.y0);
+          return { ...joint, id, canvas, ox: pv.x * cs - bounds.x0, oy: pv.y * cs - bounds.y0 };
+        };
+        // Keep one insertion point per joint until the special garments have
+        // been positioned relative to the body, legs and head.
+        const base = box ? crop(part.id, art.c, box) : { id: part.id };
+        base.skin = true;
+        if (worn) base.outfit = crop(part.id + '_outfit', worn.source, worn.box);
+        out.push(base);
       }
       // The skirt: the part of a blowing garment below its waistband, in one
       // piece. It turns with the body and is drawn right after it, over the
@@ -1218,7 +1225,7 @@
         return { torso: base.c, sleeves };
       };
 
-      // One upper garment, drawn above the body/chest and under the head.
+      // One upper garment, drawn above the body and head.
       // Use rigid rounded sleeve pieces by default, or the older continuous
       // mesh when explicitly disabled in ragdoll_config.js.
       if (armCloth && armCloth.meshUpper) {
@@ -1276,7 +1283,18 @@
           });
         }
       }
-      this.parts = out;
+      // Preserve the order within each pass, including the original position
+      // of intentional back pieces. No skin or neck can cover front clothing.
+      const baseParts = [], front = [];
+      for (const part of out) {
+        if (part.skin || part.id === 'body_back') {
+          if (part.canvas) baseParts.push(part);
+          if (part.outfit) front.push(part.outfit);
+        } else front.push(part);
+      }
+      this.parts = baseParts.concat(front);
+      this.lastBase = baseParts[baseParts.length - 1];
+      this.coveredShoulders = new Set(front.filter(p => p.shoulderCovered).map(p => p.id));
       this.artScale = cs;
     }
 
@@ -1377,12 +1395,9 @@
         ctx.restore();
         placed[part.id] = { x: ax, y: ay, ang, pivot: part.pivot, shoulderCovered: part.shoulderCovered };
         if (part.id === 'body') this.drawShoulders(ctx, originX, originY, th, placed, 'armpits');
+        // Finish the neck and shoulder outlines before any front garment.
+        if (part === this.lastBase) this.drawShoulders(ctx, originX, originY, th, placed, 'shoulders');
       }
-      // The shoulder lines go on last: the head picture's neck covers the top of
-      // the shoulders, and drawn under it the lines vanished, leaving the arms
-      // looking stuck straight into the chest.
-      // A moving sleeve already has its own outline over the shoulder.
-      this.drawShoulders(ctx, originX, originY, th, placed, 'shoulders');
     }
 
     // Draw a bending layer through its mesh, in its part's frame (already
@@ -1503,7 +1518,7 @@
 
     // Redraw each shoulder line from the neck (on the body) to the arm, wherever
     // the arm has gone. `which` is 'armpits' (drawn over the body, under the
-    // chest) or 'shoulders' (drawn over everything, see draw()).
+    // chest) or 'shoulders' (drawn after the head, before clothing).
     drawShoulders(ctx, originX, originY, th, placed, which) {
       const N = CFG.particles.N, n = this.p.N, k = this.k;
       const onBody = q => {
@@ -1553,7 +1568,7 @@
 
       for (const L of which === 'shoulders' ? CFG.shoulderLines || [] : []) {
         const t = placed[L.part];
-        if (!t || placed[L.part + '_round_cloth']?.shoulderCovered) continue;
+        if (!t || this.coveredShoulders.has(L.part + '_round_cloth')) continue;
         const P = CFG.particles[t.pivot];
         const onArm = q => {
           const dx = (q[0] - P.x) * k, dy = (q[1] - P.y) * k;

@@ -303,8 +303,8 @@
       const legPic = im => !!im && !im._failed && im.complete && im.naturalWidth > 0;
       const ownLegs = it => legPic(it.legL) || legPic(it.legR);
       D(cloth.getContext('2d'), 'stand', 0, 0, W, H, i, it => !ownLegs(it) && !it.stiff && !it.suit && !it.whole && !it.blows && !(covers(it) && !it.hangs));
-      // suit: true (a bodysuit) = top + pants: above the legs' top line it goes in the
-      // stiff (top) route, whole over the chest; from there down it is cut along the
+      // suit: true (a bodysuit) = top + pants: above the legs' top line it stays
+      // whole on the torso; from there down it is cut along the
       // legs like pants. The two share a few px so no seam shows where they meet.
       const legTopY = (RCFG.parts.find(q => q.id === 'leg_L') || { region: { y0: 868 } }).region.y0;
       const suitPart = (fromY, toY) => {
@@ -354,17 +354,9 @@
       // carried by the body and drawn just under the top, so they stay stuck to it.
       D(sx, 'stand', 0, 0, W, H, i, it => it.cuffs, 'armL');
       D(sx, 'stand', 0, 0, W, H, i, it => it.cuffs, 'armR');
-      sx.drawImage(suitPart(0, legTopY), 0, 0);
-      // The suit's collar (its neckline) is also drawn over the neck, so the neck
-      // is not cropped by it: the front of the collar wraps round it.
-      if (hideLegs) {
-        const cx = collar.getContext('2d');
-        cx.drawImage(suitPart(0, legTopY), 0, 0);
-        cx.clearRect(0, 0, Math.round(385 * cs), H);
-        cx.clearRect(Math.round(465 * cs), 0, W, H);
-        cx.clearRect(0, 0, W, Math.round(588 * cs));
-        cx.clearRect(0, Math.round(630 * cs), W, H);
-      }
+      // The shoulder caps cross the head and arm cut lines. Keep the whole
+      // upper suit in the torso frame so head turns cannot split its neckline.
+      if (hideLegs) collar.getContext('2d').drawImage(suitPart(0, legTopY), 0, 0);
       // A dress (or other hanging garment) that covers the chest: its top half
       // goes over the chest like a top, its skirt still hangs / blows.
       const tops = sized(), tx = tops.getContext('2d');
