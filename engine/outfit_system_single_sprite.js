@@ -785,6 +785,8 @@
     sim.t = now;
     if (dt <= 0) return;
     dt = Math.min(dt, 0.1);
+    // The extra fold follows the blower, independently of falling or running.
+    sim.fold = (sim.fold || 0) + (target - (sim.fold || 0)) * (1 - Math.exp(-dt * 6));
     sim.side += (side - sim.side) * (1 - Math.exp(-dt * 4));   // the blower side, eased
     const steps = Math.max(1, Math.ceil(dt / (1 / 90))), h = dt / steps;
     const n = sim.n, w2 = omega * omega, c = 2 * WIND_PHYS.zeta * omega;
@@ -858,7 +860,10 @@
   // Draw a skirt-like garment through its cloth simulation. Returns false when
   // the cloth is at rest (the caller then draws the picture normally).
   function drawWindy(ctx, image, x, y, w, h, o) {
-    const g = windGeometry(image, o.dressLike, o.region, o.pinY);
+    // Gather the long bodice just above the hip seam along with the skirt.
+    const band = o.hemLimit && o.region
+      ? { ...o.region, top: Math.min(o.region.top, o.hemLimit - 0.04) } : o.region;
+    const g = windGeometry(image, o.dressLike, band, o.pinY);
     if (!g) return false;
     const { nw, nh, startY, len } = g;
     const pr = o.cfg;
@@ -930,6 +935,8 @@
     const cols = clampN(Math.round(bw / 4), 6, WIND_PHYS.meshCols);
     const rowsN = clampN(Math.round(bh / 4), 6, WIND_PHYS.meshRows);
     const cellW = bw / cols, cellH = bh / rowsN;
+    const fold = o.hemLimit ? smooth01(sim.fold || 0) : 0;
+    const foldedLength = Math.max(len * 0.06, (o.hemLimit || 0) * nh - startY);
     const flareMax = Math.max(pr.flare, 0.01);
     const wave = pr.wave || 0, curve = pr.curve || 0;
     const invert = pr.invert || 0;   // 0 = normal; 1.5-2 = blown inside out (see place())
@@ -963,6 +970,12 @@
       // flip over the body) instead of stopping at it.
       const rise = invert ? v * (1 - invert * blown) - Math.min(0, up) : v - up;
       outY = startY + len * rise - len * (hem * (curve * u * u + tilt * u) + flutter * wave * wv);
+      if (fold) {
+        // Keep the waist pinned and leave the sides longer than the middle.
+        const edge = 0.12 * u * u - 0.04 * tilt * u + 0.025 * wv;
+        const foldedY = startY + v * (foldedLength + len * edge);
+        outY += fold * (foldedY - outY);
+      }
       outSlope = flutter * wave * slope;
     }
 
@@ -975,7 +988,7 @@
       place(x0 + c * cellW, y0);
       topX[c] = outX; topY[c] = Math.max(outY, lowY); topS[c] = outSlope;
     }
-    const minH = cellH * 0.22;   // the cloth folds up, it never turns inside out
+    const minH = cellH * (0.22 - 0.18 * fold);   // the cloth folds up, it never turns inside out
     const shadeK = WIND_PHYS.shade;
     for (let r = 0; r < rowsN; r++) {
       const sy0 = y0 + r * cellH, sy1 = sy0 + cellH;
@@ -1275,7 +1288,7 @@
   // skirt-like garment (only its skirt part moves). isBack = this is a
   // behind-the-body piece (it uses backRegion / backKeep from the windStyle
   // config instead of region / keep). front = the item's front picture.
-  function drawCloth(ctx, p, k, id, image, x, y, w, h, isBack, front) {
+  function drawCloth(ctx, p, k, id, image, x, y, w, h, isBack, front, briefsDrawn = false) {
     if (!image || image._failed) return false;
     const hex = COLORS[(window.clothingColors[p] && window.clothingColors[p][k]) || DEFAULT_COLOR] || null;
     const drawImg = hex ? tintedImage(image, hex) : image;
@@ -1294,6 +1307,7 @@
       const target = window.ClothWind ? window.ClothWind.get(p) : 0;
       if (drawWindy(ctx, drawImg, x, y, w, h, {
         key: `${p}|${k}|${id}|${isBack ? "b" : "f"}`, phaseKey: `${p}|${k}|${id}`, isBack,
+        hemLimit: briefsDrawn ? window.OUTFIT_CONFIG.windHemLimit : null,
         p, dressLike: k === "dress", cfg: wc.preset, region, pinY,
         keep: isBack ? wc.backKeep : wc.keep,
         target, side: window.ClothWind ? window.ClothWind.side(p) : 0,
@@ -1327,7 +1341,7 @@
     if (window._modeName === "shower") return false;
     const p = typeof petIndex === "number" ? petIndex : activePet();
     const catalog = window.dressUpCatalog[p] || window.dressUpCatalog[0] || {};
-    let drew = false;
+    let drew = false, briefsDrawn = false;
     catKeys(p).slice().sort((a, b) => (catalog[a].z || 0) - (catalog[b].z || 0)).forEach(k => {
       const id = (window.selectedClothes[p] && window.selectedClothes[p][k]) ?? 0;
       if (id === 0 || id === "0") return;
@@ -1391,7 +1405,10 @@
             if (drawCloth(ctx, p, k, id, it.img, x, y, w, h, false)) drew = true;
             ctx.restore();
           }
-        } else if (drawCloth(ctx, p, k, id, it.img, x, y, w, h, false)) drew = true;
+        } else if (drawCloth(ctx, p, k, id, it.img, x, y, w, h, false, null, briefsDrawn)) {
+          drew = true;
+          if (full && k === "bottomUnderwear") briefsDrawn = true;
+        }
       }
       if (full) {
         if (extra("over")) drew = true;
